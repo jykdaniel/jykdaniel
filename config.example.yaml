@@ -1,0 +1,33 @@
+# Configuración del bot de inversión automática (DCA).
+# Copia este archivo a "config.yaml" y ajústalo a tu gusto.
+#
+#   cp config.example.yaml config.yaml
+#
+# DCA = Dollar-Cost Averaging: comprar una cantidad fija de forma
+# recurrente, sin intentar adivinar el mejor momento del mercado.
+
+# Modo simulación: si es true, NO se envían órdenes reales a Binance.
+# Solo se calcula y registra lo que se compraría. Ideal para validar
+# la configuración antes de operar con dinero real.
+dry_run: true
+
+# Lista de compras programadas. Puedes añadir tantas como quieras.
+# Cada entrada compra "amount" del activo cotizado (quote) en el par.
+purchases:
+  # Ejemplo 1: comprar 15 USDT de Bitcoin en cada ejecución.
+  - symbol: BTCUSDT      # par de trading (base + quote)
+    amount: 15           # cantidad a gastar, expresada en la moneda "quote" (USDT)
+    enabled: true
+
+  # Ejemplo 2: comprar 10 USDT de Ethereum en cada ejecución.
+  - symbol: ETHUSDT
+    amount: 10
+    enabled: true
+
+  # Ejemplo 3 (desactivado): plantilla para añadir más activos.
+  - symbol: SOLUSDT
+    amount: 5
+    enabled: false
+
+# Carpeta donde se guardará el historial de ejecuciones.
+log_dir: logs
