@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CARE 주재원 정착 AX</title>
+<meta name="claude:search" content="한국 주재원과 가족의 멕시코 정착 지원 서비스(CARE)를 AI로 전환하기 위한 분석 보고서. 업무 데이터 현황, 주재원 생애주기 지도, 우선 과제, 단계별 로드맵과 성과지표를 한 문서에 정리했다. 컨설팅 보고서, AX 로드맵, 디지털 전환 계획서와 비슷하다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#111522,#e8ebf5);--mute:light-dark(#5a6275,#9aa3ba);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d9dff0,#262e48);--co:#1240e0;--co2:light-dark(#1240e0,#7d9bff);--warn:light-dark(#c2410c,#fb923c);--ok:light-dark(#047857,#34d399)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk","Noto Sans KR",sans-serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(30px,4.6vw,48px);font-weight:700;color:#fff}
+h2{font-size:clamp(22px,2.6vw,30px);margin-top:.2em}
+h3{font-size:18px}
+p{margin:0 0 1em;max-width:72ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{background:var(--co);color:#fff}
+header p{color:#dfe6ff;font-size:17px}
+.meta{font-size:13px;color:#c5d1ff;margin-bottom:14px}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+nav a{flex:none;color:var(--co2);text-decoration:none;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:999px}
+nav a:hover,nav a:focus-visible{background:var(--zone);outline:2px solid var(--co2)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
+.kpi{background:var(--bg);padding:16px}
+.kpi b{display:block;font:700 clamp(28px,3.4vw,38px)/1.1 "Space Grotesk",sans-serif}
+.kpi span{font-size:13px;color:var(--mute)}
+.kpi.w b{color:var(--warn)}
+.zone{background:var(--zone)}
+.life{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.stage{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px;position:relative}
+.stage h3{color:var(--co2)}
+.stage ul{margin:0;padding-left:18px;font-size:15px}
+.stage .n{font-size:13px;color:var(--mute)}
+@media(max-width:760px){.life{grid-template-columns:1fr}}
+.bars{display:grid;gap:8px;margin-top:12px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:18px;background:var(--co);border-radius:3px}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--zone);color:var(--co2);white-space:nowrap}
+.tag.w{color:var(--warn)}
+.find{border-left:4px solid var(--warn);padding:4px 0 4px 14px;margin:0 0 16px}
+.find b{display:block}
+.steps{display:grid;gap:14px;margin-top:16px}
+.step{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.step h3{margin:0;color:var(--co2)}
+@media(max-width:600px){.step{grid-template-columns:1fr}}
+.small{font-size:13px;color:var(--mute)}
+.uc{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--bg)}
+.card h3{margin-bottom:.3em}
+.card p{font-size:15px;margin:.4em 0}
+.card .how{font-size:14px;color:var(--mute)}
+footer{border-top:1px solid var(--line)}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="in">
+<div class="meta">BORA SANA SERVICES · AX 검토 · 2026년 12월 13일 기준 · Airtable CARE 베이스 실데이터 분석</div>
+<h1>CARE 주재원 정착 서비스 AX: 경보부터 고치고, 접수와 기록을 AI로 바꾼다</h1>
+<p>CARE는 2020년부터 1,729건의 요청을 처리했고, 현재 주재원과 가족 160명을 관리합니다. 데이터 구조는 이미 잘 갖춰져 있습니다. 병목은 세 곳입니다. <b>만료 경보가 새고 있고</b>, <b>요청 접수와 기록이 수작업</b>이며, <b>고객사에 성과를 보여줄 리포트가 없습니다</b>. AI는 이 세 곳에 먼저 투입합니다.</p>
+<div class="kpis">
+<div class="kpi"><b>1,729</b><span>누적 요청(Works), 2020~2026</span></div>
+<div class="kpi"><b>160</b><span>관리 중인 인원(본인 79·배우자 31·자녀 43 외)</span></div>
+<div class="kpi w"><b>11</b><span>이미 만료된 서류(비자·여권·e.firma·면허)</span></div>
+<div class="kpi w"><b>2</b><span>꺼져 있는 보험 갱신 알림(의료·차량)</span></div>
+<div class="kpi w"><b>68%</b><span>현대글로비스 한 곳의 요청 비중</span></div>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="섹션">
+<a href="#now">현황</a><a href="#life">생애주기</a><a href="#find">진단</a><a href="#cases">AX 과제</a><a href="#road">로드맵</a><a href="#risk">보안·리스크</a><a href="#kpi">성과지표</a><a href="#next">결정할 것</a>
+</nav>
+
+<section class="band" id="now">
+<div class="in two">
+<div>
+<h2>요청은 매년 300건대로 안정적이고, 주거·차량·의료가 절반을 넘는다</h2>
+<p>요청 유형은 7가지(House, Vehicle, Visa, Medical, Education, Emergency, Others)입니다. 반복되는 업무 상위 항목은 의료 진료 동행 119건, 차량 정비 59건, 연말정산 39건, 비자 갱신 39건, 주택 계약 30건입니다. 표준화와 자동화 효과가 가장 큰 영역입니다.</p>
+<h3>연도별 요청 건수</h3>
+<div class="bars" id="yr"></div>
+<p class="small">2026년은 12월 13일까지 집계.</p>
+</div>
+<div>
+<h3>유형별 누적 요청</h3>
+<div class="bars" id="ty"></div>
+<h3 style="margin-top:24px">고객사별 요청 비중</h3>
+<div class="bars" id="co"></div>
+</div>
+</div>
+</section>
+
+<section class="band zone" id="life">
+<div class="in">
+<h2>AX 설계의 뼈대는 주재원 생애주기다: 부임, 체류, 귀임</h2>
+<p>지금은 요청이 들어올 때마다 Works에 한 건씩 만드는 방식입니다. 주재원 한 명이 부임하면 거의 같은 순서로 같은 일이 생깁니다. 이 흐름을 템플릿으로 만들면, 사람을 등록하는 순간 해야 할 일이 자동으로 생기고 AI가 진행을 챙길 수 있습니다.</p>
+<div class="life">
+<div class="stage"><h3>부임 (0~90일)</h3><p class="n">약 15~20개 업무 일괄 발생</p>
+<ul><li>비자·거주증 발급, 주소 신고</li><li>주택 탐색·계약, 인터넷·정수기 설치</li><li>은행 계좌, RFC·e.firma 등록</li><li>차량 구입·등록, 운전면허 발급</li><li>자녀 학교 입학, 보험 가입</li></ul></div>
+<div class="stage"><h3>체류 (반복)</h3><p class="n">만료일 기반 자동 발생</p>
+<ul><li>비자·여권·면허·e.firma 갱신</li><li>주택 계약 갱신, 하자 수리</li><li>차량 정비·자동차세·보험 갱신</li><li>진료 동행·예방접종, 학비 납부</li><li>연말정산(매년), 긴급 상황 대응</li></ul></div>
+<div class="stage"><h3>귀임 (마지막 90일)</h3><p class="n">보증금 회수가 핵심 성과</p>
+<ul><li>주택 해지 통보·퇴거 점검</li><li>보증금 회수(회수율 추적)</li><li>차량 매각, 계좌·서비스 해지</li><li>학교 전학 서류(한국행)</li><li>비자 말소, 최종 정산</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="find">
+<div class="in">
+<h2>진단: 데이터는 좋은데 경보와 기록에서 새고 있다</h2>
+<div class="two">
+<div>
+<div class="find"><b>만료 경보가 새고 있다</b>활성 인원 160명 중 서류가 이미 만료된 사람이 11명입니다(비자 13, 여권 7, e.firma 5, 면허 5건이 90일 안에 만료되거나 이미 만료). 원인은 알림 조건이 "만료일 = 정확히 30일 후"로 되어 있다는 점입니다. 그날 하루를 놓치거나 데이터를 늦게 입력하면 알림이 영영 오지 않습니다.</div>
+<div class="find"><b>보험 갱신 알림 2개가 꺼져 있다</b>의료보험·차량보험 갱신 자동화를 8월 3일에 다시 만들었지만 아직 배포되지 않았습니다. 주간 요약 메일도 꺼져 있습니다.</div>
+<div class="find"><b>미분류 요청이 쌓인다</b>진행 중 요청 70건 중 17건에 유형이 없고, 8건은 기한이 지났습니다. 접수 단계가 수작업이라 생기는 일입니다.</div>
+</div>
+<div>
+<div class="find"><b>추가 근무 시간이 청구되지 않는다</b>추가 시간 필드가 있지만 1,729건 중 3건에만 기록되어 있습니다(총 11시간). 야간 응급 대응 같은 업무가 매출로 연결되지 않고 있습니다.</div>
+<div class="find"><b>정비 일정이 빠져 있다</b>운영 중인 차량 35대(방탄차 14대) 중 다음 정비일이 입력된 차량은 13대뿐입니다. 나머지는 정비 알림 대상에서 빠져 있습니다.</div>
+<div class="find"><b>고객사 집중도가 높다</b>요청의 68%가 현대글로비스 한 곳에서 나옵니다. AX로 생긴 여력은 다른 한국 기업 고객 확대에 써야 합니다.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band zone" id="cases">
+<div class="in">
+<h2>우선 과제 8개: 앞의 3개는 2주 안에 끝낼 수 있다</h2>
+<div class="uc" id="uc"></div>
+</div>
+</section>
+
+<section class="band" id="road">
+<div class="in">
+<h2>로드맵: 경보 정비, AI 접수, 생애주기 자동화 순서</h2>
+<div class="steps">
+<div class="step"><h3>1단계<br><span class="small">0~2주</span></h3><div><b>경보 정비와 데이터 정리.</b> 보험 알림 2개 배포, 모든 만료 알림을 "N일 이내이고 아직 알리지 않은 건" 조건으로 변경, 담당자별 주간 요약 재가동. 만료된 11명과 미분류 17건 정리, 차량 22대의 정비일 입력.</div></div>
+<div class="step"><h3>2단계<br><span class="small">1~2개월</span></h3><div><b>AI 접수와 서류 인식.</b> 카카오톡·WhatsApp·이메일 요청을 AI가 읽어 Works 초안(유형·고객·기한·담당)을 만들고 담당자가 승인합니다. 여권·비자·면허·보험증권 PDF를 올리면 만료일과 번호가 자동 입력됩니다. History 기록도 AI가 정해진 형식으로 작성합니다.</div></div>
+<div class="step"><h3>3단계<br><span class="small">3~4개월</span></h3><div><b>생애주기 템플릿과 업무 매뉴얼.</b> 부임·귀임 체크리스트를 템플릿으로 만들어 인원 등록 시 업무를 일괄 생성합니다. 상위 반복 업무 10개(진료 동행, 차량 정비, 비자 갱신, 주택 계약, 연말정산 등)의 한국어·스페인어 매뉴얼을 작성합니다.</div></div>
+<div class="step"><h3>4단계<br><span class="small">5~6개월</span></h3><div><b>고객사 리포트와 한국어 상담 봇.</b> 고객사 인사팀용 월간 리포트(처리 건수, 응답 시간, 다가오는 만료, 보증금 회수율)를 자동 생성합니다. 병원·응급·생활 정보에 답하는 한국어 1차 응대 봇을 도입하고, 응급 상황은 즉시 담당자에게 넘깁니다.</div></div>
+</div>
+</div>
+</section>
+
+<section class="band zone" id="risk">
+<div class="in two">
+<div>
+<h2>보안: e.firma 파일부터 옮겨야 한다</h2>
+<p>CARE에는 여권, CURP, NSS, RFC 원본과 <b>e.firma(FIEL) 파일</b>이 첨부되어 있습니다. e.firma는 본인 대신 세무 서류에 서명할 수 있는 전자 인증서입니다. 키 파일과 비밀번호가 함께 유출되면 피해가 큽니다. AI를 연결하기 전에 접근 권한을 정리해야 합니다.</p>
+<ul>
+<li>e.firma 키 파일은 Airtable 밖 암호화 저장소로 옮기고, 만료일만 남깁니다.</li>
+<li>Airtable 권한은 담당자와 필요한 필드 단위로 나눕니다.</li>
+<li>AI는 학습에 쓰이지 않는 기업용 계정으로만 연결합니다.</li>
+<li>개인정보 처리 동의서(멕시코 개인정보보호법 LFPDPPP 기준)를 본인·가족·고객사와 정비합니다.</li>
+</ul>
+</div>
+<div>
+<h2>AI에게 맡길 일과 사람이 할 일</h2>
+<table class="stack">
+<thead><tr><th>업무</th><th>AI</th><th>사람</th></tr></thead>
+<tbody>
+<tr><td>요청 접수·분류</td><td>초안 작성</td><td>승인</td></tr>
+<tr><td>서류 판독</td><td>필드 자동 입력</td><td>확인</td></tr>
+<tr><td>기록(History)</td><td>요약·작성</td><td>검토</td></tr>
+<tr><td>만료 관리</td><td>알림·일정 제안</td><td>고객 연락</td></tr>
+<tr><td>응급·의료</td><td>정보 안내</td><td>즉시 대응·동행</td></tr>
+<tr><td>계약·지급</td><td>조항 요약</td><td>협상·결정</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="kpi">
+<div class="in">
+<h2>성과지표: 6개월 뒤 이렇게 달라져야 한다</h2>
+<table class="stack">
+<thead><tr><th>지표</th><th>현재</th><th>목표(6개월)</th></tr></thead>
+<tbody>
+<tr><td>활성 인원 중 만료 서류</td><td>11명</td><td>0명</td></tr>
+<tr><td>유형 미분류 진행 요청</td><td>17건</td><td>0건</td></tr>
+<tr><td>기한이 지난 진행 요청</td><td>8건</td><td>2건 이하</td></tr>
+<tr><td>정비일이 입력된 차량</td><td>13/35대</td><td>35/35대</td></tr>
+<tr><td>추가 근무 기록 건수</td><td>3건(누적)</td><td>모든 시간 외 대응 기록</td></tr>
+<tr><td>요청 접수부터 Works 등록까지</td><td>측정 안 됨</td><td>10분 이내</td></tr>
+<tr><td>고객사 월간 리포트</td><td>없음</td><td>전 고객사 매월 발송</td></tr>
+<tr><td>현대글로비스 외 고객 비중</td><td>32%</td><td>신규 고객 2곳 추가</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="band zone" id="next">
+<div class="in">
+<h2>바로 결정할 것</h2>
+<ol>
+<li><b>1단계 착수 승인:</b> 보험 알림 배포와 알림 조건 변경은 Airtable 설정만으로 가능합니다. 승인해 주시면 바로 진행할 수 있습니다.</li>
+<li><b>요청이 들어오는 채널:</b> 주재원 요청이 주로 카카오톡, WhatsApp, 이메일 중 어디로 오는지 정해야 AI 접수 설계를 시작할 수 있습니다.</li>
+<li><b>e.firma 보관 방식:</b> 키 파일을 옮길 저장소와 접근 권한자를 정해야 합니다.</li>
+<li><b>고객사 리포트 범위:</b> 현대글로비스 인사팀이 받고 싶어 하는 항목을 확인해야 합니다.</li>
+</ol>
+<p class="small">다른 서비스 분야(보험, 이민, 부동산, 채용, 컴플라이언스 등)의 AX 검토는 별도 섹션으로 이어서 추가합니다.</p>
+</div>
+</section>
+
+<footer class="band small"><div class="in">출처: Airtable CARE 베이스(Works 1,729건, Personal 활성 160명, House 83건, Car 활성 35대, 자동화 11개), 2026년 12월 13일 조회. 개인 식별 정보는 이 문서에 포함하지 않았습니다.</div></footer>
+
+<script>
+{
+const bars=(id,rows,max)=>{document.getElementById(id).innerHTML=rows.map(([k,v,l])=>`<div class="bar"><span>${k}</span><i style="width:${(v/max*100).toFixed(1)}%"></i><em>${l||v}</em></div>`).join('')};
+bars('yr',[['2020',90],['2021',145],['2022',267],['2023',276],['2024',317],['2025',324],['2026',310]],330);
+bars('ty',[['주거',363],['기타',343],['의료',310],['차량',303],['교육',204],['비자',133],['긴급',56]],363);
+bars('co',[['현대글로비스',1185,'68%'],['HL Solution',172,'10%'],['NSIL',139,'8%'],['흥아 TNW',85,'5%'],['대동도어',54,'3%'],['기타',94,'5%']],1185);
+const uc=[
+['알림 조건 고치기','만료일이 정확히 30일 남은 날에만 울리는 조건을 "30일 이내이고 아직 알리지 않은 건"으로 바꿉니다. 알림 발송 날짜 필드를 추가해 중복 발송을 막습니다.','Airtable 설정 · 2주 이내','즉시'],
+['보험 갱신 알림 켜기','이미 만들어 둔 의료·차량 보험 알림 2개를 점검하고 배포합니다. 담당자별 주간 요약 메일도 다시 켭니다.','Airtable 설정 · 1일','즉시'],
+['데이터 정리','만료된 11명, 미분류 17건, 정비일이 없는 차량 22대를 정리합니다. AI가 정리 대상 목록과 수정안을 만들고 담당자가 확인합니다.','Claude + Airtable · 1주','즉시'],
+['AI 요청 접수','메신저나 메일로 온 한국어 요청을 AI가 읽어 유형·고객·기한·담당이 채워진 Works 초안을 만듭니다. 담당자는 승인만 합니다.','Claude + Airtable · 1~2개월','핵심'],
+['서류 자동 판독','여권·비자·면허·보험증권 PDF를 올리면 번호와 만료일을 자동 입력합니다. 보험 증명서를 PDF에서 손으로 옮기던 작업을 대체합니다.','Claude · 1~2개월','핵심'],
+['History 자동 기록','대화나 메일을 바탕으로 날짜별 기록과 다음 할 일을 정해진 형식으로 작성합니다. 담당자가 바뀌어도 맥락이 이어집니다.','Claude · 1개월','핵심'],
+['생애주기 템플릿','인원을 등록하면 부임 체크리스트가, 귀임일을 입력하면 해지·회수 업무가 자동으로 생깁니다. 반복 업무 상위 10개는 매뉴얼로 만듭니다.','Airtable 자동화 · 3~4개월','확장'],
+['고객사 리포트와 상담 봇','고객사 인사팀용 월간 리포트를 자동으로 만들고, 병원·응급·생활 정보는 한국어 봇이 1차로 응대합니다. 응급 상황은 즉시 담당자에게 넘깁니다.','Claude · 5~6개월','확장']
+];
+document.getElementById('uc').innerHTML=uc.map(([t,d,h,g])=>`<div class="card"><span class="tag${g==='즉시'?' w':''}">${g}</span><h3>${t}</h3><p>${d}</p><p class="how">${h}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
