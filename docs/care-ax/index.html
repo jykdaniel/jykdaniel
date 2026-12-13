@@ -102,7 +102,7 @@ pre,.scroll{overflow-x:auto}
 <p>위험을 줄이는 일부터 시작해 CARE의 즉시 개선, 공통 기반, AI 구축, 다른 서비스 확산 순서로 정리했습니다. 앞 단계가 뒤 단계의 전제 조건입니다. 항목마다 누가 할 일인지와 완료 기준을 적었습니다.</p>
 <div class="prog"><div><i id="pbar"></i></div><span id="ptxt">0 / 0 완료</span></div>
 <div class="todo" id="todo"></div>
-<p class="small">3~25번은 Airtable Proyectos에 AX-03~AX-25로 등록되어 있습니다(PIC: JAE YOUNG KIM). 공식 진행 상황은 Proyectos의 Status로 관리하고, 이 페이지의 체크 표시는 지금 쓰는 브라우저에만 저장됩니다.</p>
+<p class="small">3~27번은 Airtable Proyectos에 AX-03~AX-27로 등록되어 있습니다(PIC: JAE YOUNG KIM). 공식 진행 상황은 Proyectos의 Status로 관리하고, 이 페이지의 체크 표시는 지금 쓰는 브라우저에만 저장됩니다.</p>
 </div>
 </section>
 
@@ -314,13 +314,15 @@ const P=[
 ['2단계 · 공통 기반 (1개월)',[
 ['요청 접수 채널 결정','주재원 요청이 들어오는 주 채널(카카오톡·WhatsApp·이메일)과 연결 방식 결정.','대표 결정','채널과 담당자 확정'],
 ['사람·회사 데이터 단일화 계획','Master Data Base를 원본으로 정하고 다른 베이스는 동기화만 받도록 계획.','Claude 설계 · 대표 승인','베이스별 전환 목록'],
-['쓰지 않는 베이스 보관','Recruitment, Document Management, 빈 템플릿, Real Estate 임시 표를 보관 처리.','담당자 · 반나절','작업 베이스만 남음'],
+['쓰지 않는 베이스 보관','Recruitment, Document Management(현대글로비스 문서, 단순 보관), Real Estate 임시 표를 보관 처리. Yigane Lease는 확인 후 결정. Proceso는 보관하지 않고 수속 관리에 사용.','담당자 · 반나절','작업 베이스만 남음'],
+['Proceso 베이스 가동','관공서 수속(SAT, IMSS, INFONAVIT, 공증, 은행, 인허가)을 Proceso에서 관리. PIC를 사람 기록 연결 방식으로 바꾸고, 고객을 Master Data Base와 연결한 뒤 진행 중 수속을 옮김.','Claude 설계 · 대표 승인','진행 중 관공서 수속 전부 Proceso에서 관리',27],
 ['추가 근무 기록 규칙','시간 외 대응은 반드시 추가 시간을 기록하고 월말 청구에 반영하는 규칙 수립.','대표 결정 · 담당자 실행','다음 달 청구서에 반영']]],
 ['3단계 · CARE AI 구축 (1~3개월)',[
 ['서류 자동 판독','여권·비자·면허·보험증권 PDF에서 번호와 만료일을 자동 입력.','Claude 구축','10건 시험 후 오류 0건'],
 ['AI 요청 접수','메시지와 메일을 읽어 유형·고객·기한·담당이 채워진 요청 기록 초안 작성, 담당자 승인.','Claude 구축','접수부터 등록까지 10분 이내'],
 ['History 자동 기록','대화와 메일로 날짜별 기록과 다음 할 일을 정해진 형식으로 작성.','Claude 구축','담당자 수정 없이 저장되는 비율 80%'],
-['생애주기 템플릿과 매뉴얼','부임·귀임 체크리스트 템플릿, 반복 업무 상위 10개 한·스페인어 매뉴얼.','Claude 초안 · 담당자 검토','신규 부임자 1명에 시범 적용']]],
+['생애주기 템플릿과 매뉴얼','부임·귀임 체크리스트 템플릿, 반복 업무 상위 10개 한·스페인어 매뉴얼(AX-26 SOP 목록에 등록).','Claude 초안 · 담당자 검토','신규 부임자 1명에 시범 적용'],
+['BSS SOP 목록 구축 (목표)','Proceso 베이스 안에 Document Management와 같은 구조(코드·버전·시행일·작성자·승인자·상태·양식)로 SOP 목록을 만들고, Claude 지침과 Airtable에 흩어진 절차부터 SOP로 옮김.','Claude 초안 · 대표 승인','운영 중인 서비스마다 대표 SOP 1개 이상 시행',26]]],
 ['4단계 · 다른 서비스로 확산 (3~6개월)',[
 ['공과금 대납(Utilities)','청구서 PDF 판독, 납부·청구 대사, 한국어 수금 메일 자동화.','Claude 구축','월말 작업 시간 절반'],
 ['이민 수속(Migratory)','고객별 가격을 이름 글자 대신 연결 필드로 재구성, 서류 체크리스트, 청구 상태 자동 갱신.','Claude 구축','가격 계산 오류 0건'],
@@ -335,8 +337,8 @@ const P=[
 let K='bss-ax-done',done={};try{done=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let n=0;
-document.getElementById('todo').innerHTML=P.map(([h,items])=>`<div class="ph"><h3>${h}</h3><ol>${items.map(([t,d,w,c])=>{n++;const id='t'+n;return `<li class="${done[id]?'done':''}"><input type="checkbox" id="${id}" ${done[id]?'checked':''} aria-label="${esc(t)} 완료"><label for="${id}"><span class="t"><b>${n}. ${esc(t)}</b><span class="tag">${esc(w)}</span></span><div class="d">${esc(d)}</div><div class="d">완료 기준: ${esc(c)}</div></label></li>`}).join('')}</ol></div>`).join('');
-const prog=()=>{const k=Object.values(done).filter(Boolean).length;document.getElementById('pbar').style.width=(k/n*100)+'%';document.getElementById('ptxt').textContent=`${k} / ${n} 완료`};
+document.getElementById('todo').innerHTML=P.map(([h,items])=>`<div class="ph"><h3>${h}</h3><ol>${items.map(([t,d,w,c,x])=>{const k=x||++n;const id='t'+k;return `<li class="${done[id]?'done':''}"><input type="checkbox" id="${id}" ${done[id]?'checked':''} aria-label="${esc(t)} 완료"><label for="${id}"><span class="t"><b>${k}. ${esc(t)}</b><span class="tag">${esc(w)}</span></span><div class="d">${esc(d)}</div><div class="d">완료 기준: ${esc(c)}</div></label></li>`}).join('')}</ol></div>`).join('');
+const N=document.querySelectorAll('#todo input').length;const prog=()=>{const k=Object.values(done).filter(Boolean).length;document.getElementById('pbar').style.width=(k/N*100)+'%';document.getElementById('ptxt').textContent=`${k} / ${N} 완료`};
 document.getElementById('todo').addEventListener('change',e=>{const b=e.target;if(b.type!=='checkbox')return;done[b.id]=b.checked;b.closest('li').classList.toggle('done',b.checked);try{localStorage.setItem(K,JSON.stringify(done))}catch(x){}prog()});
 prog();
 const svc=[
